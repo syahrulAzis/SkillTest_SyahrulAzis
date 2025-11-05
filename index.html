@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkilTes_SyahrulAzis</title>
+  <link rel="shortcut icon" href="Assets/image001.png" type="image/x-icon">
+  <!-- Font Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Open Sans', sans-serif;
+      color: #fff;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        url('Assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    .info-section {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.6;
+      padding: 2rem;
+      background-color: #8B5A2B;
+    }
+
+    .warning-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      max-width: 900px;
+    }
+
+    .warning-content img {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .warning-text {
+      text-align: left;
+      color: #fff;
+    }
+
+    .warning-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .warning-text p {
+      font-size: 1.05rem;
+      color: #f5f5f5;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .info-section button {
+      background-color: #fff;
+      color: #8B5A2B;
+      border: none;
+      border-radius: 10px;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    }
+
+    .info-section button:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    /* ===== Bagian Browser ===== */
+    .browsers {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100vh;
+    }
+
+    section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+      backdrop-filter: brightness(0.9);
+      background-blend-mode: multiply;
+    }
+
+    section img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 0.8rem;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    section p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    section a {
+      background-color: #fff;
+      color: #333;
+      text-decoration: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    section a:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    section a .icon {
+      display: none; /* hanya muncul di mobile */
+      font-size: 1.2rem;
+    }
+
+    /* 🎨 Warna tiap browser */
+    .chrome { background-color: #EBBA4A; }
+    .firefox { background-color: #E8A03E; }
+    .edge { background-color: #5AC6FA; }
+    .safari { background-color: #459CE3; }
+    .opera { background-color: #E3634D; }
+
+    /* ===================== RESPONSIVE UPDATE ===================== */
+    @media (max-width: 768px) {
+      .browsers {
+        flex-direction: column;
+        height: auto;
+      }
+
+      section {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: auto;
+        padding: 1rem 1.5rem;
+        text-align: left;
+        gap: 1rem;
+      }
+
+      section img {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0;
+      }
+
+      section h2 {
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+      }
+
+      section p {
+        font-size: 0.85rem;
+        margin-bottom: 0;
+      }
+
+      /* 🔽 Hanya tampil ikon di mobile */
+      section a {
+        padding: 0.5rem;
+        border-radius: 50%;
+        background-color: rgba(255,255,255,0.9);
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+      }
+
+      section a span.text {
+        display: none;
+      }
+
+      section a .icon {
+        display: inline;
+        font-size: 1.2rem;
+        color: #333;
+      }
+
+      section div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .warning-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .warning-text h1 {
+        font-size: 1.4rem;
+      }
+
+      .warning-text p {
+        font-size: 0.9rem;
+      }
+
+      .warning-content img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="info-section">
+    <div class="warning-content">
+      <img src="Assets/exclamation-triangle.svg" alt="Warning Icon">
+      <div class="warning-text">
+        <h1>Your browser Internet Explorer 11 is deprecated</h1>
+        <p>
+          Modern browsers protect your device from viruses and support new technologies.<br>
+          That’s why we decided to stop supporting your current browser or your browser version.<br>
+          To access our website,.
+        </p>
+      </div>
+    </div>
+    <button onclick="document.getElementById('browserSection').scrollIntoView({behavior:'smooth'})">
+      How do I Update My Browser?
+    </button>
+  </section>
+
+  <div class="browsers" id="browserSection">
+    <section class="chrome">
+      <img src="Assets/chrome.svg" alt="Chrome">
+      <div>
+        <h2>Google Chrome</h2>
+        <p>Version 40+</p>
+      </div>
+      <a href="https://www.google.com/chrome/">
+        <span class="icon"><img src="Assets/download.svg" alt="Chrome"></span>
+        <span class="text">Download</span>
+      </a>
+    </section>
+
+    <section class="firefox">
+      <img src="Assets/firefox-browser.svg" alt="Firefox">
+      <div>
+        <h2>Mozilla Firefox</h2>
+        <p>Version 40+</p>
+      </div>
+      <a href="https://www.mozilla.org/firefox/">
+        <span class="icon"> <span class="icon"><img src="Assets/download.svg" alt="#"></span></span>
+        <span class="text">Download</span>
+      </a>
+    </section>
+
+    <section class="edge">
+      <img src="Assets/edge.svg" alt="Edge">
+      <div>
+        <h2>Microsoft Edge</h2>
+        <p>Version 40+</p>
+      </div>
+      <a href="https://www.microsoft.com/edge">
+        <span class="icon"> <span class="icon"><img src="Assets/download.svg" alt="#"></span></span>
+        <span class="text">Download</span>
+      </a>
+    </section>
+
+    <section class="safari">
+      <img src="Assets/safari.svg" alt="Safari">
+      <div>
+        <h2>Apple Safari</h2>
+        <p>Version 40+</p>
+      </div>
+      <a href="https://www.apple.com/safari/">
+        <span class="icon"> <span class="icon"><img src="Assets/download.svg" alt="#"></span></span>
+        <span class="text">Download</span>
+      </a>
+    </section>
+
+    <section class="opera">
+      <img src="Assets/opera.svg" alt="Opera">
+      <div>
+        <h2>Opera</h2>
+        <p>Version 40+</p>
+      </div>
+      <a href="https://www.opera.com/">
+        <span class="icon"> <span class="icon"><img src="Assets/download.svg" alt="#"></span></span>
+        <span class="text">Download</span>
+      </a>
+    </section>
+  </div>
+
+</body>
+</html>
